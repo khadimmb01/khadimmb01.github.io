@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khadim Mbacké Thiao</title>
+<meta name="description" content="Portfolio de Khadim Mbacké Thiao, étudiant en cybersécurité à Paris : labs réseau, systèmes et supervision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a student's portfolio for recruiters, calm and precise
+   IDEA the network diagram of a security lab, as drawn in a lab report
+   PICTURE his own lab topology: Internet, pfSense + Suricata, DMZ, AD, Ubuntu, Wazuh, a packet travelling
+   COLOUR night ground #07141b, panels #0d212b, ink #e7f2f3, cyan #3fd6e2, green #5be38f for logs/status
+   TYPE Space Grotesk display + Inter text, JetBrains Mono only for tool names
+   LAYOUT name and pitch across the top, diagram full width beneath; phone: stacked, diagram turns vertical */
+:root{color-scheme:dark;--bg:#07141b;--panel:#0d212b;--line:#1d3a47;--ink:#e7f2f3;--mute:#9bb9c0;--cyan:#3fd6e2;--green:#5be38f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ink);text-decoration:none;font-size:18px}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:4px;overflow-x:auto}
+.links a{flex:none;color:var(--mute);text-decoration:none;padding:10px 10px;font-size:15px;border-radius:8px}
+.links a:hover{color:var(--ink);background:var(--panel)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700}
+.role{font-size:clamp(18px,2vw,21px);color:var(--mute);margin:14px 0 0}
+.role b{color:var(--ink);font-weight:600}
+.pitch{margin:0 0 20px;font-size:17px;max-width:60ch}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;margin-bottom:20px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent);flex:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);color:var(--ink);background:var(--panel);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--cyan);color:#04222a;border-color:var(--cyan)}
+.btn:hover{filter:brightness(1.12)}
+.lab{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.labhead{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+.labhead b{color:var(--ink);font-weight:600}
+.fig{position:relative;height:370px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+svg text.t{font:500 13px "JetBrains Mono",monospace;fill:var(--mute)}
+svg text.z{font:600 13px Inter,sans-serif;fill:var(--cyan);paint-order:stroke;stroke:#0f2630;stroke-width:6px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:12px 32px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(30px,4vw,42px)}
+.sec-head p{margin:0;color:var(--mute);max-width:52ch}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute)}
+.kind{font-size:14px;color:var(--cyan);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font:500 13px "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--ink)}
+.card a.more{font-weight:600;text-decoration:none;font-size:15px;padding:6px 0}
+.card a.more:hover{text-decoration:underline}
+.skills{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.skills h3{font-size:18px;margin-bottom:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.certs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.badge{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;grid-row:span 2}
+.badge.cisco{background:#0b3a4d;color:#7ee3ff}
+.badge.thm{background:#16341f;color:var(--green)}
+.certs b{font-weight:600}
+.certs small{color:var(--mute);font-size:14px;grid-column:2}
+.certs time{color:var(--mute);font-size:14px;white-space:nowrap;grid-row:1 / span 2;grid-column:3}
+.timeline{list-style:none;margin:0;padding:0 0 0 24px;border-left:2px solid var(--line);display:grid;gap:26px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan)}
+.timeline time{color:var(--cyan);font-weight:600;font-size:15px;white-space:nowrap}
+.timeline h3{font-size:20px;margin:4px 0}
+.timeline p{margin:0;color:var(--mute)}
+.langs{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.langs div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px}
+.langs span{display:block;color:var(--mute);font-size:14px}
+.sub{font-size:22px;margin-bottom:18px}
+.contact{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.contact .card{gap:6px}
+.contact .label{color:var(--mute);font-size:14px}
+.contact .val{font-weight:600;font-size:17px;overflow-wrap:anywhere}
+.contact .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.toast{color:var(--green);font-size:14px;min-height:1.4em}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{height:400px}.links a{padding:10px 8px;font-size:14px}.labhead{padding:12px 16px}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Khadim<span>.</span></a>
+    <div class="links">
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Khadim Mbacké Thiao</h1>
+        <p class="role"><b>Étudiant en cybersécurité</b> · Bachelor 3 à la PSTB, Paris</p>
+      </div>
+      <div>
+        <p class="pitch">Passionné par la sécurité des réseaux et des systèmes, je construis mes propres labs pour apprendre à déployer, surveiller et défendre une infrastructure : Active Directory, pare-feu, détection d'intrusions, SIEM.</p>
+        <div class="status"><span class="dot"></span>Ouvert à un stage et à une alternance (master, rentrée 2027)</div>
+        <div class="cta">
+          <a class="btn main" href="#projets">Voir mes labs</a>
+          <a class="btn" href="#contact">Me contacter</a>
+        </div>
+      </div>
+    </div>
+
+    <figure class="lab" style="margin-inline:0;margin-bottom:0">
+      <figcaption class="labhead"><b>Topologie de mes labs</b><span>Les briques que j'ai déployées, réunies dans un seul schéma</span></figcaption>
+      <div class="fig" id="topo" role="img" aria-label="Schéma réseau : Internet relié au pare-feu pfSense avec Suricata, qui protège une DMZ et un LAN avec Windows Server (Active Directory, DNS) et Ubuntu (DHCP, BIND9). Les journaux remontent vers le SIEM Wazuh."><svg id="topoSvg"></svg></div>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="projets">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Projets et labs</h2>
+      <p>Des environnements que j'ai montés et documentés moi-même, en virtualisation. Chaque lab est détaillé sur GitHub.</p>
+    </div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band" id="competences">
+  <div class="wrap">
+    <div class="sec-head"><h2>Compétences</h2><p>Ce que j'ai mis en pratique dans mes labs et ma formation.</p></div>
+    <div class="skills" id="skills"></div>
+  </div>
+</section>
+
+<section class="band" id="certifications">
+  <div class="wrap split">
+    <div>
+      <h2 class="sub" style="font-size:clamp(30px,4vw,42px);margin-bottom:24px">Certifications</h2>
+      <ul class="certs" id="certs"></ul>
+    </div>
+    <div id="parcours">
+      <h2 class="sub" style="font-size:clamp(30px,4vw,42px);margin-bottom:24px">Parcours</h2>
+      <ol class="timeline">
+        <li><time>2026 – 2027</time><h3>Bachelor Cybersécurité, 3e année</h3><p>PSTB (Paris School of Technology &amp; Business), Paris</p></li>
+        <li><time>2024 – 2026</time><h3>Bachelor Cybersécurité, 1re et 2e année</h3><p>Diplôme délocalisé de la PSTB à l'ISM Dakar, Sénégal. Poursuite en France grâce à la convention entre les deux écoles.</p></li>
+      </ol>
+      <div class="langs">
+        <div><b>Français</b><span>Courant</span></div>
+        <div><b>Anglais</b><span>Intermédiaire (B1)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="sec-head"><h2>Contact</h2><p>Une offre de stage, d'alternance ou une question sur un lab ? Écrivez-moi.</p></div>
+    <div class="contact">
+      <div class="card">
+        <span class="label">Email</span>
+        <span class="val">khadimthiao80@gmail.com</span>
+        <div class="row"><a class="btn main" href="mailto:khadimthiao80@gmail.com">Écrire</a><button class="btn" id="copyMail" type="button">Copier</button></div>
+        <span class="toast" id="toast" aria-live="polite"></span>
+      </div>
+      <div class="card">
+        <span class="label">WhatsApp</span>
+        <span class="val">+33 7 54 82 58 54</span>
+        <div class="row"><a class="btn" href="https://wa.me/33754825854">Ouvrir WhatsApp</a></div>
+      </div>
+      <div class="card">
+        <span class="label">LinkedIn</span>
+        <span class="val">khadim-mbacké-thiao</span>
+        <div class="row"><a class="btn" href="https://www.linkedin.com/in/khadim-mback%C3%A9-thiao">Voir le profil</a></div>
+      </div>
+      <div class="card">
+        <span class="label">GitHub</span>
+        <span class="val">khadimmb01</span>
+        <div class="row"><a class="btn" href="https://github.com/khadimmb01">Voir mes dépôts</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Khadim Mbacké Thiao</span><span>Étudiant en cybersécurité · Paris</span></div></footer>
+
+<script>
+{
+const repo = 'https://github.com/khadimmb01/LABS-CYBERSECURITE/tree/main/';
+const projects = [
+  {kind:'Réseau · Sécurité', t:'Pare-feu, IDS/IPS et SIEM', d:"Architecture de sécurité réseau : filtrage par pare-feu, détection d'intrusions et centralisation des alertes dans un SIEM.", tools:['pfSense','Suricata','Wazuh','VMware'], url:repo+'reseau/pfsense-suricata-wazuh'},
+  {kind:'Système', t:'Déploiement Active Directory', d:'Création d’un domaine Windows avec AD DS, DNS et stratégies de groupe (GPO) pour gérer utilisateurs et postes.', tools:['Windows Server 2022','AD DS','GPO','VMware'], url:repo+'systeme/ad-ds'},
+  {kind:'Système · Analyse', t:'Analyse Kerberos et SMB2', d:"Étude des échanges d'authentification Kerberos et des partages SMB2 dans un environnement Active Directory.", tools:['Active Directory','Wireshark','klist'], url:repo+'systeme/ad-kerberos-smb2'},
+  {kind:'Réseau', t:'Serveur DHCP sous Ubuntu', d:'Configuration d’un serveur DHCP pour l’attribution automatique des adresses IP sur un réseau virtualisé.', tools:['Ubuntu Server','isc-dhcp-server','VirtualBox'], url:repo+'reseau/dhcp-ubuntu-server'},
+  {kind:'Réseau', t:'DNS statique avec BIND9', d:'Déploiement et test d’un serveur DNS de zone sous Linux, avec vérification de la résolution.', tools:['Ubuntu','BIND9','nslookup'], url:repo+'reseau/dns-statique-bind9'}
+];
+const skills = [
+  {h:'Systèmes', i:['Active Directory','Windows Server','Linux (Ubuntu)','GPO']},
+  {h:'Réseau', i:['Pare-feu','NAT','DMZ','DHCP','DNS']},
+  {h:'Sécurité', i:['IDS/IPS (Suricata)','SIEM (Wazuh)','Analyse de trafic (Wireshark)','Kerberos']},
+  {h:'Outils', i:['pfSense','VMware','VirtualBox','Git / GitHub']}
+];
+const certs = [
+  {b:'cisco', t:'Networking Devices and Initial Configuration', o:'Cisco Networking Academy', d:'Févr. 2026'},
+  {b:'thm', t:'Pre Security', o:'TryHackMe · ID THM-S1DRMADHE6', d:'Févr. 2026'},
+  {b:'cisco', t:'Networking Basics', o:'Cisco Networking Academy', d:'Déc. 2025'},
+  {b:'cisco', t:'Introduction to Cybersecurity', o:'Cisco Networking Academy', d:'Déc. 2025'}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+document.getElementById('projects').innerHTML = projects.map(p => `
+  <article class="card">
+    <span class="kind">${esc(p.kind)}</span>
+    <h3>${esc(p.t)}</h3>
+    <p>${esc(p.d)}</p>
+    <div class="tags">${p.tools.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div>
+    <a class="more" href="${esc(p.url)}">Voir le lab sur GitHub →</a>
+  </article>`).join('');
+
+document.getElementById('skills').innerHTML = skills.map(s => `
+  <div class="card"><h3>${esc(s.h)}</h3><div class="tags" style="margin-top:0">${s.i.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+document.getElementById('certs').innerHTML = certs.map(c => `
+  <li><span class="badge ${c.b}">${c.b === 'thm' ? 'THM' : 'NA'}</span><b>${esc(c.t)}</b><small>${esc(c.o)}</small><time>${esc(c.d)}</time></li>`).join('');
+
+const copyBtn = document.getElementById('copyMail');
+const toast = document.getElementById('toast');
+copyBtn.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('khadimthiao80@gmail.com'); toast.textContent = 'Adresse copiée.'; }
+  catch (e) { toast.textContent = 'Copie impossible : sélectionnez l’adresse ci-dessus.'; }
+});
+
+/* Topology diagram */
+const nodes = {
+  net:{t:'Internet', s:'WAN'},
+  fw:{t:'Pare-feu', s:'pfSense + Suricata'},
+  dmz:{t:'DMZ', s:'Serveur exposé'},
+  ad:{t:'Windows Server', s:'AD DS · DNS · GPO'},
+  ub:{t:'Ubuntu Server', s:'DHCP · BIND9'},
+  siem:{t:'SIEM', s:'Wazuh'}
+};
+const wide = {net:[.11,.42], fw:[.37,.42], dmz:[.72,.15], ad:[.72,.47], ub:[.72,.82], siem:[.37,.82]};
+const narrow = {net:[.5,.08], fw:[.5,.3], dmz:[.25,.55], ad:[.75,.55], siem:[.25,.84], ub:[.75,.84]};
+const edges = [
+  ['net','fw',''], ['fw','dmz',''], ['fw','ad',''], ['ad','ub',''],
+  ['fw','siem','log','wide'], ['ad','siem','log'], ['dmz','siem','log','narrow']
+];
+const svg = document.getElementById('topoSvg');
+const box = document.getElementById('topo');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const draw = () => {
+  const W = box.clientWidth, H = box.clientHeight;
+  if (!W || !H) return;
+  const isN = W < 600;
+  const pos = isN ? narrow : wide;
+  const P = {};
+  for (const k in nodes) {
+    const n = nodes[k];
+    const w = Math.min(Math.max(n.t.length * 8.2, n.s.length * 8.1) + 28, isN ? W / 2 - 18 : 230);
+    P[k] = {x: pos[k][0] * W, y: pos[k][1] * H, w, h: 52};
+  }
+  const zone = (keys, label) => {
+    const xs = keys.map(k => P[k]);
+    const x1 = Math.min(...xs.map(p => p.x - p.w / 2)) - 12, x2 = Math.max(...xs.map(p => p.x + p.w / 2)) + 12;
+    const y1 = Math.min(...xs.map(p => p.y - p.h / 2)) - 30, y2 = Math.max(...xs.map(p => p.y + p.h / 2)) + 12;
+    labels += `<text class="z" x="${x2 - 12}" y="${y1 + 19}" text-anchor="end">${label}</text>`;
+    return `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" rx="12" fill="rgba(63,214,226,.06)" stroke="rgba(63,214,226,.35)" stroke-dasharray="4 4"/>`;
+  };
+  let out = '', labels = '';
+  out += zone(['ad','ub'], 'LAN interne');
+  out += zone(['siem'], 'Supervision');
+  for (const [a, b, kind, only] of edges) {
+    if (only === 'wide' && isN) continue;
+    if (only === 'narrow' && !isN) continue;
+    const A = P[a], B = P[b];
+    const log = kind === 'log';
+    out += `<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${log ? '#5be38f' : '#3fd6e2'}" stroke-width="${log ? 1.5 : 2}" stroke-opacity="${log ? .7 : .8}" ${log ? 'stroke-dasharray="5 5"' : ''}/>`;
+  }
+  out += labels;
+  for (const k in P) {
+    const p = P[k], n = nodes[k], hot = k === 'fw';
+    out += `<g><rect x="${p.x - p.w / 2}" y="${p.y - p.h / 2}" width="${p.w}" height="${p.h}" rx="10" fill="#0a1a22" stroke="${hot ? '#3fd6e2' : '#2a4b59'}" stroke-width="${hot ? 2 : 1}"/>
+      <text x="${p.x}" y="${p.y - 4}" text-anchor="middle">${n.t}</text>
+      <text class="t" x="${p.x}" y="${p.y + 15}" text-anchor="middle">${n.s}</text></g>`;
+  }
+  if (!reduce) {
+    const r = [P.net, P.fw, P.ad].map(p => `${p.x},${p.y}`).join(' L');
+    out += `<circle r="5" fill="#3fd6e2"><animateMotion dur="4s" repeatCount="indefinite" path="M${r}"/></circle>`;
+    out += `<circle r="4" fill="#5be38f"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M${P.ad.x},${P.ad.y} L${P.siem.x},${P.siem.y}"/></circle>`;
+  }
+  const lx = isN ? 16 : W - 16, anchor = isN ? 'start' : 'end';
+  out += `<text class="t" x="${lx}" y="${H - 14}" text-anchor="${anchor}" style="display:${isN ? 'none' : 'inline'}"><tspan fill="#3fd6e2">━</tspan> trafic   <tspan fill="#5be38f">┅</tspan> journaux vers le SIEM</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = out;
+};
+const topoObserver = new ResizeObserver(draw);
+topoObserver.observe(box);
+draw();
+}
+</script>
+</body>
+</html>
